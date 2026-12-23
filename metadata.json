@@ -1,0 +1,6 @@
+{
+  "name": "الصدارة لتأجير السيارات | Al-SADARA",
+  "description": "شريط التنقل الرئيسي الفاخر لوكالة الصدارة لتأجير السيارات بتصميم عائم متجاوب يدعم العربية بالكامل.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

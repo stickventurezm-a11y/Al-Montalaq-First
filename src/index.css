@@ -1,0 +1,830 @@
+@import "tailwindcss";
+
+@theme {
+  --font-cairo: "Cairo", system-ui, -apple-system, sans-serif;
+  --color-sadara-navy: #0B2D5B;
+  --color-sadara-navy-dark: #061B36;
+  --color-sadara-green: #76B900;
+  --color-sadara-lime: #A7F317;
+  --color-sadara-pearl: #F8FAFF;
+  --color-sadara-bluegray: #D1D9E6;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-cairo);
+    background-color: #FFFFFF;
+    color: #0B2D5B;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background: #FFFFFF;
+    overflow-x: clip;
+  }
+}
+
+/* Al-Montalaq First Floating Capsule Navbar Engineering
+   Obsidian Dark Cockpit Edition — Brushed Copper Ambient Accents */
+.alsadara-nav-wrapper {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  width: 100%;
+  padding-top: 12px;
+  padding-inline: 12px;
+  pointer-events: none;
+}
+
+.alsadara-nav-capsule {
+  pointer-events: auto;
+  position: relative;
+  width: 100%;
+  max-width: 1080px;
+  height: 50px;
+  margin-inline: auto;
+  border-radius: 9999px;
+  border: 2px solid rgba(227, 138, 75, 0.38);
+  background: linear-gradient(180deg, rgba(28, 25, 22, 0.94) 0%, rgba(15, 13, 12, 0.96) 52%, rgba(7, 7, 7, 0.98) 100%);
+  box-shadow:
+    0 14px 30px -10px rgba(0, 0, 0, 0.52),
+    0 4px 14px -3px rgba(227, 138, 75, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    inset 0 -2px 6px rgba(227, 138, 75, 0.14);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  animation: alsadaraNavEnter 440ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Secondary inner double-bezel contour rim */
+.alsadara-nav-capsule::before {
+  content: "";
+  position: absolute;
+  inset: 1px;
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  pointer-events: none;
+  z-index: 3;
+}
+
+/* Bottom subtle copper-amber ambient glow beneath the booking zone */
+.alsadara-nav-glow {
+  position: absolute;
+  inset-inline-end: 7%;
+  bottom: -4px;
+  width: 28%;
+  max-width: 280px;
+  height: 7px;
+  border-radius: 9999px;
+  background: radial-gradient(ellipse at center, rgba(248, 200, 152, 0.72) 0%, rgba(227, 138, 75, 0.38) 46%, rgba(200, 106, 43, 0) 78%);
+  filter: blur(4px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Clipped decorative layer for curved ribbons + edge reflections */
+.alsadara-edge-accent {
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 1;
+}
+
+/* Machined Copper Ignition Booking Pill Button */
+.alsadara-book-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  color: #0A0A0A;
+  background: linear-gradient(180deg, #F6B37A 0%, #E38A4B 48%, #C4682A 100%);
+  border: 2px solid rgba(255, 232, 208, 0.68);
+  box-shadow:
+    0 5px 16px rgba(0, 0, 0, 0.42),
+    0 0 18px rgba(227, 138, 75, 0.42),
+    inset 0 1.5px 0 rgba(255, 246, 234, 0.72),
+    inset 0 0 0 1px rgba(255, 214, 178, 0.35),
+    inset 0 -3px 7px rgba(120, 48, 8, 0.42);
+  transition:
+    transform 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    background 180ms cubic-bezier(0.16, 1, 0.3, 1);
+  cursor: pointer;
+}
+
+.alsadara-book-btn::before {
+  content: "";
+  position: absolute;
+  inset: 2px 10px auto 10px;
+  height: 36%;
+  border-radius: 9999px;
+  background: linear-gradient(180deg, rgba(255, 250, 244, 0.42) 0%, rgba(255, 255, 255, 0) 100%);
+  pointer-events: none;
+}
+
+.alsadara-book-btn:hover {
+  transform: translateY(-1px);
+  border-color: rgba(255, 242, 226, 0.92);
+  background: linear-gradient(180deg, #FBC28E 0%, #EB9557 48%, #CC7030 100%);
+  box-shadow:
+    0 8px 20px rgba(0, 0, 0, 0.48),
+    0 0 24px rgba(243, 168, 110, 0.62),
+    inset 0 1.5px 0 rgba(255, 248, 238, 0.85),
+    inset 0 -3px 7px rgba(120, 48, 8, 0.36);
+}
+
+.alsadara-book-btn:active {
+  transform: translateY(1px) scale(0.985);
+  box-shadow:
+    0 3px 10px rgba(0, 0, 0, 0.42),
+    0 0 12px rgba(227, 138, 75, 0.4);
+}
+
+/* Circular Obsidian Dial Hamburger Button */
+.alsadara-menu-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  background: linear-gradient(180deg, rgba(46, 41, 36, 0.96) 0%, rgba(20, 18, 16, 0.98) 100%);
+  border: 1.5px solid rgba(243, 168, 110, 0.42);
+  color: #F8F0E8;
+  box-shadow:
+    0 4px 12px rgba(0, 0, 0, 0.38),
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    inset 0 -2px 4px rgba(0, 0, 0, 0.45);
+  transition:
+    transform 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    background 180ms cubic-bezier(0.16, 1, 0.3, 1);
+  cursor: pointer;
+}
+
+.alsadara-menu-btn:hover {
+  transform: translateY(-1px);
+  border-color: #F3A86E;
+  background: linear-gradient(180deg, rgba(60, 50, 42, 0.98) 0%, rgba(26, 22, 18, 1) 100%);
+  box-shadow:
+    0 6px 16px rgba(0, 0, 0, 0.48),
+    0 0 14px rgba(243, 168, 110, 0.34),
+    inset 0 1px 0 rgba(255, 240, 224, 0.28);
+}
+
+.alsadara-menu-btn:active {
+  transform: scale(0.96);
+}
+
+/* Tablet geometry: 768px - 1024px */
+@media (min-width: 768px) {
+  .alsadara-nav-wrapper {
+    padding-top: 18px;
+    padding-inline: 24px;
+  }
+
+  .alsadara-nav-capsule {
+    height: 58px;
+    max-width: 920px;
+    border-width: 2px;
+  }
+}
+
+/* Desktop geometry: 1025px+ */
+@media (min-width: 1025px) {
+  .alsadara-nav-wrapper {
+    padding-top: 22px;
+    padding-inline: 36px;
+  }
+
+  .alsadara-nav-capsule {
+    height: 68px;
+    max-width: 1080px;
+    border-width: 2.5px;
+    box-shadow:
+      0 20px 38px -12px rgba(0, 0, 0, 0.58),
+      0 4px 16px -3px rgba(227, 138, 75, 0.22),
+      inset 0 1px 0 rgba(255, 255, 255, 0.18),
+      inset 0 -2px 6px rgba(227, 138, 75, 0.16);
+  }
+}
+
+@keyframes alsadaraNavEnter {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes alsadaraDropdownIn {
+  from {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.alsadara-dropdown-enter {
+  animation: alsadaraDropdownIn 160ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .alsadara-nav-capsule,
+  .alsadara-dropdown-enter {
+    animation: none;
+  }
+  .alsadara-book-btn,
+  .alsadara-menu-btn {
+    transition: none;
+  }
+}
+
+/* =====================================================================
+   Al-Montalaq First Floating Bottom Navigation Bar (completely isolated styles)
+   Obsidian Dark Cockpit Edition — Brushed Copper Ambient Accents
+   ===================================================================== */
+.alsadara-bottom-wrapper {
+  position: fixed;
+  inset-inline: 0;
+  bottom: 0;
+  z-index: 45;
+  width: 100%;
+  padding-inline: 10px;
+  padding-bottom: max(12px, env(safe-area-inset-bottom));
+  pointer-events: none;
+}
+
+.alsadara-bottom-capsule {
+  pointer-events: auto;
+  position: relative;
+  width: 100%;
+  max-width: 980px;
+  height: 54px;
+  margin-inline: auto;
+  border-radius: 9999px;
+  border: 2px solid rgba(227, 138, 75, 0.38);
+  background: linear-gradient(180deg, rgba(28, 25, 22, 0.94) 0%, rgba(15, 13, 12, 0.96) 52%, rgba(7, 7, 7, 0.98) 100%);
+  box-shadow:
+    0 18px 36px -10px rgba(0, 0, 0, 0.56),
+    0 4px 16px -3px rgba(227, 138, 75, 0.24),
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    inset 0 -2px 6px rgba(227, 138, 75, 0.16);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  animation: alsadaraBottomEnter 460ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Secondary crisp inner double-bezel contour rim */
+.alsadara-bottom-capsule::before {
+  content: "";
+  position: absolute;
+  inset: 1px;
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* Subtle glossy rim SVG container clipped strictly to pill shape */
+.alsadara-bottom-rim {
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Signature soft copper-amber underbody glow beneath center CTA */
+.alsadara-bottom-aura {
+  position: absolute;
+  left: 50%;
+  bottom: -6px;
+  transform: translateX(-50%);
+  width: 34%;
+  max-width: 300px;
+  height: 16px;
+  border-radius: 9999px;
+  background: radial-gradient(ellipse at center, rgba(248, 200, 152, 0.85) 0%, rgba(227, 138, 75, 0.48) 46%, rgba(200, 106, 43, 0) 78%);
+  filter: blur(6px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.alsadara-bottom-aura-top {
+  position: absolute;
+  left: 50%;
+  top: -4px;
+  transform: translateX(-50%);
+  width: 28%;
+  max-width: 240px;
+  height: 10px;
+  border-radius: 9999px;
+  background: radial-gradient(ellipse at center, rgba(245, 195, 150, 0.48) 0%, rgba(227, 138, 75, 0.22) 52%, rgba(200, 106, 43, 0) 80%);
+  filter: blur(5px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Center prominent machined copper ignition button (احجز الآن) */
+.alsadara-bottom-cta {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  color: #0A0A0A;
+  background: linear-gradient(180deg, #F6B37A 0%, #E38A4B 48%, #C4682A 100%);
+  border: 2px solid rgba(255, 232, 208, 0.68);
+  box-shadow:
+    0 6px 20px rgba(0, 0, 0, 0.45),
+    0 0 22px rgba(227, 138, 75, 0.46),
+    inset 0 1.5px 0 rgba(255, 246, 234, 0.72),
+    inset 0 0 0 1px rgba(255, 214, 178, 0.35),
+    inset 0 -3px 8px rgba(120, 48, 8, 0.42);
+  transition:
+    transform 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    background 180ms cubic-bezier(0.16, 1, 0.3, 1);
+  cursor: pointer;
+}
+
+.alsadara-bottom-cta::before {
+  content: "";
+  position: absolute;
+  inset: 2px 12px auto 12px;
+  height: 36%;
+  border-radius: 9999px;
+  background: linear-gradient(180deg, rgba(255, 250, 244, 0.42) 0%, rgba(255, 255, 255, 0) 100%);
+  pointer-events: none;
+}
+
+.alsadara-bottom-cta:hover {
+  transform: translateY(-1px);
+  border-color: rgba(255, 242, 226, 0.92);
+  background: linear-gradient(180deg, #FBC28E 0%, #EB9557 48%, #CC7030 100%);
+  box-shadow:
+    0 10px 24px rgba(0, 0, 0, 0.5),
+    0 0 28px rgba(243, 168, 110, 0.68),
+    inset 0 1.5px 0 rgba(255, 248, 238, 0.85),
+    inset 0 -3px 8px rgba(120, 48, 8, 0.36);
+}
+
+.alsadara-bottom-cta:active {
+  transform: translateY(1px) scale(0.985);
+}
+
+/* Individual side tab items */
+.alsadara-bottom-item {
+  position: relative;
+  color: rgba(255, 255, 255, 0.68);
+  transition:
+    color 160ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 160ms cubic-bezier(0.16, 1, 0.3, 1),
+    background 160ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 160ms cubic-bezier(0.16, 1, 0.3, 1);
+  cursor: pointer;
+}
+
+.alsadara-bottom-item:hover {
+  color: #FFFFFF;
+  background-color: rgba(227, 138, 75, 0.12);
+  box-shadow: inset 0 0 0 1px rgba(243, 168, 110, 0.18);
+}
+
+.alsadara-bottom-item:active {
+  transform: scale(0.96);
+}
+
+.alsadara-bottom-item[data-active="true"] {
+  color: #FFFFFF;
+  background: radial-gradient(ellipse at 50% 100%, rgba(227, 138, 75, 0.24) 0%, rgba(227, 138, 75, 0.05) 68%, transparent 100%);
+}
+
+.alsadara-bottom-item[data-active="true"] svg {
+  color: #F3A86E;
+  filter: drop-shadow(0 0 6px rgba(243, 168, 110, 0.55));
+}
+
+.alsadara-bottom-item[data-active="true"]::after {
+  content: "";
+  position: absolute;
+  bottom: 2px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 22px;
+  height: 2.5px;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, #C86A2B 0%, #FFE1C4 50%, #E38A4B 100%);
+  box-shadow: 0 0 10px rgba(243, 168, 110, 0.85);
+}
+
+/* Tablet geometry: 768px - 1023px */
+@media (min-width: 768px) {
+  .alsadara-bottom-wrapper {
+    padding-inline: 24px;
+    padding-bottom: max(18px, env(safe-area-inset-bottom));
+  }
+
+  .alsadara-bottom-capsule {
+    height: 58px;
+    max-width: 820px;
+    border-width: 2px;
+  }
+
+  .alsadara-bottom-item[data-active="true"]::after {
+    bottom: 4px;
+    width: 28px;
+  }
+}
+
+/* Desktop geometry: 1024px+ (aligned with Tailwind lg:) */
+@media (min-width: 1024px) {
+  .alsadara-bottom-wrapper {
+    padding-inline: 36px;
+    padding-bottom: max(22px, env(safe-area-inset-bottom));
+  }
+
+  .alsadara-bottom-capsule {
+    height: 64px;
+    max-width: 980px;
+    border-width: 2.5px;
+    box-shadow:
+      0 22px 42px -12px rgba(0, 0, 0, 0.62),
+      0 4px 18px -3px rgba(227, 138, 75, 0.24),
+      inset 0 1px 0 rgba(255, 255, 255, 0.18),
+      inset 0 -2px 6px rgba(227, 138, 75, 0.18);
+  }
+}
+
+@keyframes alsadaraBottomEnter {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .alsadara-bottom-capsule {
+    animation: none;
+  }
+  .alsadara-bottom-cta,
+  .alsadara-bottom-item {
+    transition: none;
+  }
+}
+
+/* One-time silk-smooth side-entrance animation for the Contact Hero vehicle */
+@keyframes alsadaraCarSlideInRtl {
+  0% {
+    opacity: 0;
+    transform: translate3d(-110px, 0, 0) scale(0.98);
+  }
+  40% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes alsadaraCarSlideInLtr {
+  0% {
+    opacity: 0;
+    transform: translate3d(110px, 0, 0) scale(0.98);
+  }
+  40% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.alsadara-car-enter-rtl {
+  animation: alsadaraCarSlideInRtl 1450ms cubic-bezier(0.22, 0.61, 0.36, 1) 180ms both;
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+}
+
+.alsadara-car-enter-ltr {
+  animation: alsadaraCarSlideInLtr 1450ms cubic-bezier(0.22, 0.61, 0.36, 1) 180ms both;
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .alsadara-car-enter-rtl,
+  .alsadara-car-enter-ltr {
+    animation: none;
+    will-change: auto;
+  }
+}
+
+/* =========================================================================
+   Al-Montalaq First Refined Custom Scrollbars (Vertical & Horizontal)
+   Sculpted floating pill thumbs in brushed copper & warm charcoal
+   ========================================================================= */
+/* Firefox fallback (kept in @supports so Chromium doesn't override ::-webkit-scrollbar) */
+@supports not selector(::-webkit-scrollbar) {
+  html,
+  body,
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: #c86a2b rgba(10, 10, 10, 0.06);
+  }
+}
+
+*::-webkit-scrollbar {
+  width: 9px;
+  height: 8px;
+}
+
+*::-webkit-scrollbar-button {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+*::-webkit-scrollbar-track {
+  background: transparent;
+  margin: 4px;
+}
+
+*::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+*::-webkit-scrollbar-thumb {
+  border-radius: 9999px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+  background-image: linear-gradient(
+    180deg,
+    rgba(227, 138, 75, 0.58) 0%,
+    rgba(168, 78, 23, 0.78) 100%
+  );
+  transition: background-image 160ms ease, background-color 160ms ease;
+}
+
+*::-webkit-scrollbar-thumb:horizontal {
+  background-image: linear-gradient(
+    90deg,
+    rgba(227, 138, 75, 0.58) 0%,
+    rgba(168, 78, 23, 0.78) 100%
+  );
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background-image: linear-gradient(180deg, #f3a86e 0%, #c86a2b 65%, #9c4a16 100%);
+}
+
+*::-webkit-scrollbar-thumb:horizontal:hover {
+  background-image: linear-gradient(90deg, #f3a86e 0%, #c86a2b 65%, #9c4a16 100%);
+}
+
+*::-webkit-scrollbar-thumb:active {
+  background-color: #9c4a16;
+  background-image: linear-gradient(180deg, #c86a2b 0%, #0a0a0a 100%);
+}
+
+/* Clean touch-swipe scroll container without visible scrollbar clutter */
+.alsadara-scroll-hidden {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.alsadara-scroll-hidden::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+/* Legacy scrollbar class aliases harmonized to Al-Montalaq First copper palette */
+.alsadara-filter-scrollbar::-webkit-scrollbar,
+.alsadara-gallery-scrollbar::-webkit-scrollbar {
+  height: 8px;
+}
+
+.alsadara-filter-scrollbar::-webkit-scrollbar-track,
+.alsadara-gallery-scrollbar::-webkit-scrollbar-track {
+  background: rgba(10, 10, 10, 0.06);
+  border-radius: 9999px;
+  margin-inline: 16px;
+}
+
+.alsadara-filter-scrollbar::-webkit-scrollbar-thumb,
+.alsadara-gallery-scrollbar::-webkit-scrollbar-thumb {
+  border-radius: 9999px;
+  border: 1.5px solid transparent;
+  background-clip: content-box;
+  background-image: linear-gradient(90deg, #f3a86e 0%, #c86a2b 100%);
+}
+
+.alsadara-filter-scrollbar::-webkit-scrollbar-thumb:hover,
+.alsadara-gallery-scrollbar::-webkit-scrollbar-thumb:hover {
+  background-image: linear-gradient(90deg, #e38a4b 0%, #9c4a16 100%);
+}
+
+.alsadara-modal-scroll {
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
+}
+
+.alsadara-modal-scroll::-webkit-scrollbar {
+  width: 10px;
+}
+
+.alsadara-modal-scroll::-webkit-scrollbar-track {
+  background: rgba(10, 10, 10, 0.05);
+  border-radius: 9999px;
+  margin: 14px 4px;
+}
+
+.alsadara-modal-scroll::-webkit-scrollbar-thumb {
+  border-radius: 9999px;
+  border: 2.5px solid transparent;
+  background-clip: content-box;
+  background-image: linear-gradient(180deg, #f3a86e 0%, #c86a2b 65%, #9c4a16 100%);
+}
+
+.alsadara-modal-scroll::-webkit-scrollbar-thumb:hover {
+  background-image: linear-gradient(180deg, #e38a4b 0%, #8f4313 100%);
+}
+
+/* Firefox fallback for aliased scrollbars */
+@supports not selector(::-webkit-scrollbar) {
+  .alsadara-filter-scrollbar,
+  .alsadara-gallery-scrollbar,
+  .alsadara-modal-scroll {
+    scrollbar-width: thin;
+    scrollbar-color: #c86a2b rgba(10, 10, 10, 0.06);
+  }
+}
+
+/* =========================================================================
+   Al-Montalaq First — Heavy Frosted Blur + Supercar Digital HUD Loader
+   Pure translucent frosted glass + 60fps physics-smoothed tachometer
+   ========================================================================= */
+.alsadara-loader-overlay {
+  background: radial-gradient(
+    circle at 50% 48%,
+    rgba(255, 255, 255, 0.68) 0%,
+    rgba(250, 246, 242, 0.76) 56%,
+    rgba(244, 236, 228, 0.82) 100%
+  );
+  backdrop-filter: blur(30px) saturate(140%);
+  -webkit-backdrop-filter: blur(30px) saturate(140%);
+  opacity: 1;
+  transform: scale(1);
+  transition:
+    opacity 520ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 520ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.alsadara-loader-exit {
+  opacity: 0;
+  transform: scale(1.03);
+}
+
+.alsadara-loader-content {
+  animation: alsadaraLoaderEnter 460ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.alsadara-loader-dots span {
+  opacity: 0.2;
+  animation: alsadaraDotBlink 1.35s infinite both;
+}
+
+.alsadara-loader-dots span:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.alsadara-loader-dots span:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+@keyframes alsadaraLoaderEnter {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes alsadaraDotBlink {
+  0%,
+  20% {
+    opacity: 0.2;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0.2;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .alsadara-loader-content,
+  .alsadara-loader-dots span {
+    animation: none;
+  }
+}
+
+/* Offers Page & Details Modal — Sculpted floating copper scrollbars */
+@supports not selector(::-webkit-scrollbar) {
+  .montalaq-offers-hscroll {
+    scrollbar-width: thin;
+    scrollbar-color: #C86A2B rgba(10, 10, 10, 0.06);
+  }
+
+  .montalaq-modal-vscroll {
+    scrollbar-width: thin;
+    scrollbar-color: #C86A2B rgba(10, 10, 10, 0.06);
+  }
+}
+
+.montalaq-offers-hscroll::-webkit-scrollbar {
+  height: 10px;
+}
+
+.montalaq-offers-hscroll::-webkit-scrollbar-button {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+.montalaq-offers-hscroll::-webkit-scrollbar-track {
+  background: rgba(10, 10, 10, 0.055);
+  border-radius: 9999px;
+  margin-inline: 24px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+
+.montalaq-offers-hscroll::-webkit-scrollbar-thumb {
+  background: linear-gradient(90deg, #F2A870 0%, #D97635 50%, #A84E17 100%);
+  border-radius: 9999px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+
+.montalaq-offers-hscroll::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(90deg, #E38A4B 0%, #C86A2B 50%, #8E3F10 100%);
+  background-clip: content-box;
+}
+
+.montalaq-modal-vscroll::-webkit-scrollbar {
+  width: 10px;
+}
+
+.montalaq-modal-vscroll::-webkit-scrollbar-button {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+.montalaq-modal-vscroll::-webkit-scrollbar-track {
+  background: rgba(10, 10, 10, 0.05);
+  border-radius: 9999px;
+  margin-block: 22px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+
+.montalaq-modal-vscroll::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #F2A870 0%, #D97635 52%, #A84E17 100%);
+  border-radius: 9999px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+
+.montalaq-modal-vscroll::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #E38A4B 0%, #C86A2B 52%, #8E3F10 100%);
+  background-clip: content-box;
+}
