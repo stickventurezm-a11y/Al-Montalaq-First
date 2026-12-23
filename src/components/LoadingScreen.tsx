@@ -365,6 +365,7 @@ export function LoadingScreen({ lang, onComplete }: LoadingScreenProps) {
   const [revShake, setRevShake] = useState(0);
   const [isExiting, setIsExiting] = useState(false);
   const [logoError, setLogoError] = useState(false);
+  const [awaitingSoundStart, setAwaitingSoundStart] = useState(true);
   const [isMuted, setIsMuted] = useState(false);
   const [audioRunning, setAudioRunning] = useState(false);
 
@@ -394,7 +395,32 @@ export function LoadingScreen({ lang, onComplete }: LoadingScreenProps) {
     }
   };
 
+  const handleStartWithSound = () => {
+    setIsMuted(false);
+    isMutedRef.current = false;
+    const engine = engineAudioRef.current ?? createEngineAudio();
+    engineAudioRef.current = engine;
+    if (engine) {
+      if (engine.ctx.state === 'running') {
+        setAudioRunning(true);
+      } else {
+        engine.unlock().then((ok) => {
+          setAudioRunning(ok);
+        });
+      }
+    }
+    setAwaitingSoundStart(false);
+  };
+
   useEffect(() => {
+    if (awaitingSoundStart) {
+      const prevOverflow = document.body.style.overflow;
+      document.body.style.overflow = 'hidden';
+      return () => {
+        document.body.style.overflow = prevOverflow;
+      };
+    }
+
     let cancelled = false;
     let phase: 'loading' | 'revving' | 'exiting' = 'loading';
     let revStartTime = 0;
@@ -411,8 +437,8 @@ export function LoadingScreen({ lang, onComplete }: LoadingScreenProps) {
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
 
-    // Boot real-time Web Audio engine synthesizer & attempt immediate start
-    const engine = createEngineAudio();
+    // Reuse the AudioContext unlocked by the user's tap (or create one as fallback)
+    const engine = engineAudioRef.current ?? createEngineAudio();
     engineAudioRef.current = engine;
     if (engine) {
       if (engine.ctx.state === 'running') {
@@ -578,7 +604,7 @@ export function LoadingScreen({ lang, onComplete }: LoadingScreenProps) {
       if (unmountTimer) window.clearTimeout(unmountTimer);
       if (capTimer) window.clearTimeout(capTimer);
     };
-  }, [onComplete]);
+  }, [onComplete, awaitingSoundStart]);
 
   const clampedGauge = Math.max(0, Math.min(1, gaugeValue));
   const clampedProgress = Math.max(0, Math.min(1, displayProgress));
@@ -594,6 +620,46 @@ export function LoadingScreen({ lang, onComplete }: LoadingScreenProps) {
   // Subtle high-frequency engine tremor synced to rev-limiter hits
   const shakeX = isRevving && revShake > 0 ? Math.sin(performance.now() * 0.14) * revShake * 2.2 : 0;
   const shakeY = isRevving && revShake > 0 ? Math.cos(performance.now() * 0.19) * revShake * 1.4 : 0;
+
+  if (awaitingSoundStart) {
+    return (
+      <div
+        role="dialog"
+        aria-modal="true"
+        aria-label={isArabic ? 'إزالة كتم الصوت' : 'Unmute sound'}
+        dir={isArabic ? 'rtl' : 'ltr'}
+        className="alsadara-loader-overlay fixed inset-0 z-[200] flex flex-col items-center justify-center px-6"
+        style={{
+          fontFamily: isArabic
+            ? '"Cairo", system-ui, -apple-system, sans-serif'
+            : '"Inter", system-ui, -apple-system, sans-serif',
+        }}
+      >
+        <div className="alsadara-loader-content flex flex-col items-center text-center">
+          <button
+            type="button"
+            onClick={handleStartWithSound}
+            aria-label={isArabic ? 'اضغط لإزالة كتم الصوت' : 'Tap to unmute sound'}
+            className="group relative flex h-24 w-24 cursor-pointer items-center justify-center rounded-full border-2 border-[#0A0A0A]/80 text-[#0A0A0A] shadow-[0_22px_50px_-16px_rgba(200,106,43,0.65)] transition-transform duration-150 hover:scale-105 active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#C86A2B] sm:h-28 sm:w-28"
+            style={{
+              background:
+                'linear-gradient(135deg, #F3A86E 0%, #E38A4B 52%, #C86A2B 100%)',
+            }}
+          >
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute -inset-3 rounded-full border-2 border-[#C86A2B]/35 transition-transform duration-300 group-hover:scale-105"
+            />
+            <VolumeX className="h-10 w-10 text-[#0A0A0A] sm:h-12 sm:w-12" strokeWidth={2.2} />
+          </button>
+
+          <p className="mt-7 text-[17px] font-black tracking-tight text-[#0A0A0A] sm:text-[20px]">
+            {isArabic ? 'اضغط لإزالة كتم الصوت' : 'Tap to unmute sound'}
+          </p>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div
